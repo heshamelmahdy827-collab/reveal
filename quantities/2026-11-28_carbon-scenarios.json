@@ -1,0 +1,142 @@
+{
+ "embodied_total_t": 55851,
+ "embodied_future_t": 41408,
+ "embodied_by_material_t": {
+  "concrete": [
+   23889,
+   17252
+  ],
+  "steel": [
+   21164,
+   15383
+  ],
+  "masonry": [
+   9944,
+   7970
+  ],
+  "glass": [
+   329,
+   311
+  ],
+  "aluminium": [
+   524,
+   492
+  ]
+ },
+ "qty": {
+  "conc_m3": 79261,
+  "steel_t": 9045,
+  "wall_m3": 27140,
+  "win_m2": 5475,
+  "railglass_m2": 3913
+ },
+ "gfa_m2": {
+  "res": 102673,
+  "mall": 42144,
+  "basement": 43636
+ },
+ "kwh_year": {
+  "RES": 11704703,
+  "MALL": 6321656,
+  "BASEMENT": 872717
+ },
+ "op_t_year": 9450,
+ "op_t_50y": 472477,
+ "roof_m2": {
+  "res": 16220,
+  "mall": 7428
+ },
+ "demand_after_gwh": 12.26,
+ "pv_gwh": 3.74,
+ "net_grid_after_gwh": 8.52,
+ "net_op_t_year_after": 4261,
+ "rows": [
+  {
+   "code": "E1",
+   "name": "Low-carbon concrete CEM III/A",
+   "module": "A1-A3",
+   "tCO2e": 6349,
+   "note": "remaining concrete x -40%"
+  },
+  {
+   "code": "E2",
+   "name": "Rebar with EPD (EAF/recycled)",
+   "module": "A1-A3",
+   "tCO2e": 5080,
+   "note": "2,340 -> 1,500 kgCO2e/t"
+  },
+  {
+   "code": "E3",
+   "name": "Structural optimisation",
+   "module": "A1-A3",
+   "tCO2e": 2611,
+   "note": "-8% concrete+steel volume"
+  },
+  {
+   "code": "E4",
+   "name": "AAC block instead of solid brick",
+   "module": "A1-A3",
+   "tCO2e": 4316,
+   "note": "366 -> 168 kgCO2e/m3"
+  },
+  {
+   "code": "E5",
+   "name": "Recycled-content aluminium",
+   "module": "A1-A3",
+   "tCO2e": 246,
+   "note": "-50% factor"
+  },
+  {
+   "code": "O1",
+   "name": "Envelope: insulation, shading, cool/green roof",
+   "module": "B6",
+   "tCO2e": 74328,
+   "note": "2.97 GWh/yr; res -20%, mall -10%"
+  },
+  {
+   "code": "O2",
+   "name": "Efficient HVAC (inverter/VRF) + LED",
+   "module": "B6",
+   "tCO2e": 56450,
+   "note": "2.26 GWh/yr; -15%"
+  },
+  {
+   "code": "O3",
+   "name": "Smart controls: BMS, smart meters, sensors",
+   "module": "B6",
+   "tCO2e": 22039,
+   "note": "0.88 GWh/yr; res -5%, mall -10%"
+  },
+  {
+   "code": "O4",
+   "name": "Solar water heaters",
+   "module": "B6",
+   "tCO2e": 13232,
+   "note": "0.53 GWh/yr; 70% of DHW (10% of res use)"
+  },
+  {
+   "code": "O5",
+   "name": "Rooftop PV (residential + mall)",
+   "module": "B6",
+   "tCO2e": 75403,
+   "note": "3.02 GWh/yr; 2,011 kWp"
+  },
+  {
+   "code": "O6",
+   "name": "PV canopies on site",
+   "module": "B6",
+   "tCO2e": 18000,
+   "note": "0.72 GWh/yr; 3,000 m2 ASSUMED"
+  }
+ ],
+ "apt100": {
+  "kwh_base": 11400,
+  "kwh_after": 6849,
+  "egp_saved_year": 10012,
+  "t_saved_year": 2.28
+ },
+ "wlc_base_t": 528328,
+ "wlc_after_t": 250274,
+ "emb_red_t": 18602,
+ "op_red_t": 259452
+}

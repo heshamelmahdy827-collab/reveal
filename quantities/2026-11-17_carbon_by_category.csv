@@ -1,0 +1,13 @@
+category,quantity,tCO2e,share_%
+Slab,conc_m3=39018.6; rebar_t=3901.9,17870.5,43.6
+Footing,conc_m3=16587.8; rebar_t=1327.0,7112.9,17.4
+Column,conc_m3=11497.1; rebar_t=2069.5,6608.5,16.1
+Beam,conc_m3=10609.1; rebar_t=1591.4,5633.4,13.8
+BlockWall,block_m3=27140.5,2171.2,5.3
+Window,window_m2=5474.8,553.8,1.4
+Drop,conc_m3=1070.7; rebar_t=107.1,490.4,1.2
+RetWall,conc_m3=477.5; rebar_t=47.7,218.7,0.5
+Railing,railglass_m2=3913.1,122.3,0.3
+Paving,paver_m3=365.6,109.3,0.3
+TopRail,rail_m=4636.7,57.3,0.1
+Curb,paver_m3=3.8,1.2,0.0

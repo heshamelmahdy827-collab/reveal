@@ -1,0 +1,16 @@
+category,reason,elements,volume_m3
+ACPDark,mall facade PROPOSAL,910,608.9
+ACPLight,mall facade PROPOSAL,1693,837.5
+Beam,suspect beam outline (polygon / width > 0.6 m),1644,86535.7
+Coping,mall facade PROPOSAL,214,11.9
+CurtainWall,mall facade PROPOSAL,551,226.6
+FacadeRAL7035,paint/plaster - no factor yet,5792,123.0
+FacadeRAL9010,paint/plaster - no factor yet,10720,404.2
+Footing,suspect footing outline >= 200 m2,3,21740.9
+Planter,soil,367,252.4
+Pool,basin only,3,326.9
+Road,asphalt factor not set yet,919,2584.5
+Shopfront,mall facade PROPOSAL,181,122.8
+Stair,unreliable (model CONTEXT),8175,425.4
+SteelBox,"small, depth ESTIMATE",144,7.2
+WindowFrame,counted in Window (kg/m2),15456,80.6

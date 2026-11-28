@@ -1,6 +1,6 @@
 {
- "embodied_total_t": 55851,
- "embodied_future_t": 41408,
+ "embodied_total_t": 55222,
+ "embodied_future_t": 40890,
  "embodied_by_material_t": {
   "concrete": [
    23889,
@@ -11,8 +11,12 @@
    15383
   ],
   "masonry": [
-   9944,
-   7970
+   9316,
+   7452
+  ],
+  "masonry_hollow": [
+   6271,
+   5076
   ],
   "glass": [
    329,
@@ -23,10 +27,16 @@
    492
   ]
  },
+ "wall_factors_kg_m3": {
+  "hollow": 318,
+  "solid": 410,
+  "aac": 180
+ },
  "qty": {
   "conc_m3": 79261,
   "steel_t": 9045,
   "wall_m3": 27140,
+  "wall_hollow_m3": 19710,
   "win_m2": 5475,
   "railglass_m2": 3913
  },
@@ -74,10 +84,10 @@
   },
   {
    "code": "E4",
-   "name": "AAC block instead of solid brick",
+   "name": "AAC instead of hollow clay brick",
    "module": "A1-A3",
-   "tCO2e": 4316,
-   "note": "366 -> 168 kgCO2e/m3"
+   "tCO2e": 2210,
+   "note": "318 -> 180 kgCO2e/m3 wall, hollow part only"
   },
   {
    "code": "E5",
@@ -135,8 +145,8 @@
   "egp_saved_year": 10012,
   "t_saved_year": 2.28
  },
- "wlc_base_t": 528328,
- "wlc_after_t": 250274,
- "emb_red_t": 18602,
+ "wlc_base_t": 527699,
+ "wlc_after_t": 251751,
+ "emb_red_t": 16496,
  "op_red_t": 259452
 }

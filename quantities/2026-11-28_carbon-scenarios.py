@@ -11,7 +11,16 @@ TODAY = dt.date(2026, 11, 28)
 F_CONC = 300.0       # kgCO2e/m3 ready-mix (lecture typical)
 F_STEEL = 2340.0     # kgCO2e/t  rebar, Egypt (Session 03 slide 21)
 F_BRICK = 229.0      # kgCO2e/t  sintered bricks, Egypt (Session 03)
-RHO_WALL = 1.6       # t/m3 masonry wall ASSUMED
+# masonry as built at Reveal (site, H. Mahdy 2026-11-28): hollow clay brick (طوب طفلي مفرغ);
+# solid clay in 3 courses at fill/finish level, and in bathrooms, kitchens and light wells.
+RHO_HOLLOW, RHO_SOLID = 1.30, 1.80   # t/m3 brick unit, Egyptian commercial clay bricks 1.31-1.86 (ASSJM 2025)
+MORTAR_SHARE, RHO_MORTAR, F_MORTAR = 0.20, 2.0, 200.0  # m3/m3 ASSUMED, t/m3, kgCO2e/t (ICE v3 1:3 CEM I)
+COURSES_SHARE = 0.07                 # 3 courses x ~7 cm of ~3.0 m storey height
+WET_SHARE = {"RES": 0.25, "MALL": 0.10}  # share of walls in wet rooms / light wells ASSUMED
+def wall_factor(rho):                # kgCO2e per m3 of wall
+    return (1-MORTAR_SHARE)*rho*F_BRICK + MORTAR_SHARE*RHO_MORTAR*F_MORTAR
+F_WALL_HOLLOW, F_WALL_SOLID = wall_factor(RHO_HOLLOW), wall_factor(RHO_SOLID)
+F_WALL_AAC = 0.95*0.600*280 + 0.05*RHO_MORTAR*F_MORTAR   # AAC 600 kg/m3 x 0.28 + thin-bed mortar
 F_ALU = 8500.0       # kgCO2e/t  aluminium (lecture)
 F_GLASS = 35.0       # kgCO2e/m2 glazing (lecture)
 REBAR = {"Slab": 100, "Drop": 100, "Beam": 150, "Column": 180, "Footing": 80, "RetWall": 100}  # kg/m3 ASSUMED
@@ -58,7 +67,10 @@ for fpath in sorted(glob.glob(f"{REPO}/data/geometry/*.json")):
             v = a*h; add = {"concrete": v*F_CONC, "steel": v*REBAR[c]/1000*F_STEEL}
             qty["conc_m3"] += v; qty["steel_t"] += v*REBAR[c]/1000
         elif c == "BlockWall":
-            v = a*h; add = {"masonry": v*RHO_WALL*F_BRICK}; qty["wall_m3"] += v
+            v = a*h; kind = "MALL" if b == "MALL" else "RES"
+            solid = COURSES_SHARE + (1-COURSES_SHARE)*WET_SHARE[kind]
+            add = {"masonry": v*(solid*F_WALL_SOLID + (1-solid)*F_WALL_HOLLOW), "masonry_hollow": v*(1-solid)*F_WALL_HOLLOW}
+            qty["wall_m3"] += v; qty["wall_hollow_m3"] += v*(1-solid)
         elif c == "Window":
             f = max(s)*h; add = {"glass": f*F_GLASS, "aluminium": f*ALU_WIN/1000*F_ALU}; qty["win_m2"] += f
         elif c == "Railing":
@@ -71,7 +83,7 @@ for fpath in sorted(glob.glob(f"{REPO}/data/geometry/*.json")):
             mat[m_][0] += v; mat[m_][1] += v*fs
 
 T = lambda kg: kg/1000
-emb_total = sum(v[0] for v in mat.values()); emb_future = sum(v[1] for v in mat.values())
+emb_total = sum(v[0] for k, v in mat.items() if k != "masonry_hollow"); emb_future = sum(v[1] for k, v in mat.items() if k != "masonry_hollow")
 
 # ---------- GFA & operational ----------
 res_groups = [b for b in slab_lv if b[:2] in ("EB", "NB", "SB", "WB") and "SUB" not in b]
@@ -96,12 +108,12 @@ e3 = (cf + sf) * E3_eff
 cf2, sf2 = cf*(1-E3_eff), sf*(1-E3_eff)
 e1 = cf2 * 0.40                  # CEM III/A (>=50% GGBS) concrete -40%
 e2 = sf2 * (1 - 1500/2340)       # rebar with EPD 1,500 kgCO2e/t (EAF/recycled)
-e4 = mf * (1 - (0.6*280)/(RHO_WALL*F_BRICK))  # AAC 600 kg/m3 x 0.28 kgCO2e/kg
+e4 = mat["masonry_hollow"][1] * (1 - F_WALL_AAC/F_WALL_HOLLOW)  # AAC replaces the hollow clay part only (solid stays in wet areas / base courses)
 e5 = af * 0.50                   # aluminium >=50% recycled ASSUMED
 addrow("E1", "Low-carbon concrete CEM III/A", "A1-A3", T(e1), "remaining concrete x -40%")
 addrow("E2", "Rebar with EPD (EAF/recycled)", "A1-A3", T(e2), "2,340 -> 1,500 kgCO2e/t")
 addrow("E3", "Structural optimisation", "A1-A3", T(e3), "-8% concrete+steel volume")
-addrow("E4", "AAC block instead of solid brick", "A1-A3", T(e4), "366 -> 168 kgCO2e/m3")
+addrow("E4", "AAC instead of hollow clay brick", "A1-A3", T(e4), f"{F_WALL_HOLLOW:.0f} -> {F_WALL_AAC:.0f} kgCO2e/m3 wall, hollow part only")
 addrow("E5", "Recycled-content aluminium", "A1-A3", T(e5), "-50% factor")
 
 # operational (per year, then x YEARS)
@@ -130,6 +142,7 @@ net_after = max(demand_after - pv_res - pv_mall - pv_car, 0)
 summary = {
     "embodied_total_t": round(T(emb_total)), "embodied_future_t": round(T(emb_future)),
     "embodied_by_material_t": {k: [round(T(v[0])), round(T(v[1]))] for k, v in mat.items()},
+    "wall_factors_kg_m3": {"hollow": round(F_WALL_HOLLOW), "solid": round(F_WALL_SOLID), "aac": round(F_WALL_AAC)},
     "qty": {k: round(v) for k, v in qty.items()},
     "gfa_m2": {"res": round(gfa_res), "mall": round(gfa_mall), "basement": round(gfa_base)},
     "kwh_year": {k: round(v) for k, v in kwh.items()}, "op_t_year": round(op_year), "op_t_50y": round(op_year*YEARS),

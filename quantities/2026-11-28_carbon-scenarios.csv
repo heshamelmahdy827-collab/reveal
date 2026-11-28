@@ -2,7 +2,7 @@ code,name,module,tCO2e,note
 E1,Low-carbon concrete CEM III/A,A1-A3,6349,remaining concrete x -40%
 E2,Rebar with EPD (EAF/recycled),A1-A3,5080,"2,340 -> 1,500 kgCO2e/t"
 E3,Structural optimisation,A1-A3,2611,-8% concrete+steel volume
-E4,AAC block instead of solid brick,A1-A3,4316,366 -> 168 kgCO2e/m3
+E4,AAC instead of hollow clay brick,A1-A3,2210,"318 -> 180 kgCO2e/m3 wall, hollow part only"
 E5,Recycled-content aluminium,A1-A3,246,-50% factor
 O1,"Envelope: insulation, shading, cool/green roof",B6,74328,"2.97 GWh/yr; res -20%, mall -10%"
 O2,Efficient HVAC (inverter/VRF) + LED,B6,56450,2.26 GWh/yr; -15%

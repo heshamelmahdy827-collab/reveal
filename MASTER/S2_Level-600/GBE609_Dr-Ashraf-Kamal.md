@@ -4,7 +4,7 @@
 الماجستير المهني في هندسة المباني الخضراء (GBEU) — Fall 2026 — HBRC + هندسة المطرية
 
 > ملف المذاكرة والمرجع الخاص بمادة د. أشرف كمال. بيتحدّث مع كل محاضرة جديدة.
-> آخر تحديث: 3/12/2026 — المحاضرات المغطاة: Overview + Sessions 01 → 05 + Session 06 (بند 4–8) + Session 07 + Assignments 01 و02
+> آخر تحديث: 5/12/2026 — المحاضرات المغطاة: Overview + Sessions 01 → 05 + Session 06 (بند 4–8) + Sessions 07 و08 + Assignments 01 و02
 
 ---
 
@@ -20,6 +20,7 @@
 | `GBE_609-_session_05_261114.pdf` (14/11) | Session 04 (Embodied Carbon in Materials) + Session 05 (Passive Design) لحد سلايد 20 |
 | `GBE 609- session 07_261128.pdf` (28/11) | آخر Session 06 (البنود 4–8) + Session 07 كاملة + دراسة الحالة المحلولة |
 | `GBE 609- Assignment_02_261128.pdf` | التكليف التاني (Group Work) — تسليم 3/12 |
+| `GBE 609- session 08_261205.pdf` (5/12) | Session 08 كاملة: LCA Tools & Modeling (24 سلايد) |
 
 > ⚠️ ملف Session 06 (21/11) **مش موجود على اللاب** — البنود 1–3 منها ناقصة.
 
@@ -34,7 +35,7 @@
 | 5 | Passive Design & Envelope Strategies | مقترحات passive design + مفاهيم أداء الغلاف | 🟡 جزئي (لحد سلايد 20) |
 | 6 | Operational Carbon & Building Systems (HVAC, lighting, plug loads) | Low-carbon system selection matrix | 🟡 جزئي (البنود 4–8) |
 | 7 | Renewable Energy & Net-Zero Carbon Buildings (PV, storage, grid) | حساب تحجيم الطاقة المتجددة + Net-zero pathway | ✅ |
-| 8 | LCA Tools & Modeling (hotspot analysis) | تقرير مقارنة LCA | ⏳ |
+| 8 | LCA Tools & Modeling (hotspot analysis) | تقرير مقارنة LCA | ✅ |
 | 9 | Existing Buildings, Retrofit & Policy (LEED, EDGE, GPRS, EPC) | Retrofit carbon roadmap | ⏳ |
 | 10 | Integrated Low-Carbon Building Project | تقرير مبنى منخفض الكربون (مشروع نهائي) | ⏳ |
 
@@ -469,6 +470,99 @@ Offset %           = PV energy ÷ Demand × 100
 
 ---
 
+## Session 08 — Life Cycle Assessment (LCA): Tools & Modeling (5/12)
+**المحتويات (8 بنود):** مقدمة LCA في المباني ← إطار ISO ← مراحل EN 15978 ← محتويات تقرير LCA ← محتويات الـ EPD ← مصادر البيانات ← أساليب النمذجة ← البرامج والأدوات (Hands-on)
+
+### 1) تعريف LCA في المباني ⭐
+- **LCA** بيقيّم التأثيرات البيئية من **استخراج المادة الخام لحد التخلص النهائي**.
+- **Cradle-to-Grave:** نموذج **خطي** (من الإنتاج للمقلب/الحرق).
+- **Cradle-to-Cradle:** نموذج **دائري**؛ مواد نهاية العمر بتتدوّر أو يعاد استخدامها في منتجات جديدة → تقليل أو إلغاء المخلفات.
+
+| Feature | Cradle-to-Grave | Cradle-to-Cradle |
+|---|---|---|
+| Model Type | Linear (Take-Make-Dispose) | Circular (Take-Make-Reuse) |
+| End of Life | Waste Disposal | Material Recycling/Upcycling |
+| Environmental Aim | Measure and limit impact | Waste elimination / net-positive |
+| Common Use | Standard product LCA | Sustainable / Circular Design |
+
+**دور LCA في التصميم منخفض الكربون:** طريقة **منهجية وكمية** لقياس وتقليل التأثير؛ ومش بيقف عند كفاءة الطاقة، لكن بيقيس **البصمة الكلية** = Embodied (استخراج، تصنيع، نقل، إنشاء) + Operational (أثناء الاستخدام).
+
+### 2) الفرق بين Operational (B6) و Embodied (A1–C4) ⭐⭐
+| المرحلة | المحتوى |
+|---|---|
+| **A1–A3** Product | استخراج الخام + النقل للمصنع + التصنيع |
+| **A4–A5** Construction | النقل للموقع + التركيب والتنفيذ |
+| **B1–B5** Use (غير تشغيلي) | الصيانة، الإصلاح، الاستبدال، التجديد |
+| **C1–C4** End of Life | الفك/الهدم، نقل المخلفات، المعالجة، التخلص النهائي |
+| **B6** Operational | طاقة المبنى أثناء الاستخدام: تدفئة، تبريد، إنارة، تهوية (HVAC)، أجهزة وإلكترونيات — **تراكمية على عدد سنين عمر المبنى** |
+
+- خفض الـ B6 = كفاءة الطاقة + أداء الغلاف (building fabric) + التحول للطاقة المتجددة.
+
+### 3) إطار LCA حسب ISO ⭐
+- منهجية معيارية علمية لتقييم مبنى أو مادة على كامل عمرها؛ الالتزام بـ ISO 14040/14044 بيخلي الادعاءات **موثوقة وقابلة للمقارنة وشفافة** ويقلل خطر الـ **Greenwashing**.
+
+| المعيار | دوره |
+|---|---|
+| **ISO 14040:2006** | المبادئ والإطار (الهدف، حدود النظام، التقرير) |
+| **ISO 14044:2006** | المتطلبات والإرشادات التفصيلية (جودة البيانات، تقييم الأثر) |
+| **ISO 21930:2017** | تطبيق LCA على منتجات وخدمات البناء |
+| **EN 15804+A2** | الـ Core PCRs للـ EPDs في البناء (توحيد البيانات في أوروبا) |
+
+**المراحل الأربعة لـ LCA ⭐⭐ (سؤال امتحان مضمون):**
+1. **Goal & Scope:** الغرض + **Functional Unit** (مثال السلايد: **1 م² مساحة أرضية على عمر 50 سنة**) + حدود النظام.
+2. **LCI (Inventory):** جمع البيانات: مدخلات (خامات، طاقة، مياه) ومخرجات (GHG، مخلفات) لكل مرحلة.
+3. **LCIA (Impact Assessment):** تحويل الحصر لفئات تأثير: **GWP (CO₂e)**، التحمض (acidification)، استنفاد الأوزون.
+4. **Interpretation:** تحديد الـ **Hotspots** + التحقق من البيانات + توصيات الخفض.
+
+### 4) مراحل EN 15978 (تذكير)
+Product A1–A3 ← Construction A4–A5 ← Use **B1–B7** (تشغيل الطاقة والمياه والصيانة) ← End-of-Life C1–C4 ← **Module D** (Benefits & Loads: إعادة استخدام/استرجاع/تدوير — خارج حدود النظام).
+
+### 5) محتويات تقرير LCA (7 أقسام) ⭐
+التقرير ده أساس الـ **EPD** أو ادعاءات التسويق الأخضر.
+1. **Executive Summary:** أهم النتائج + الـ Hotspots + التوصيات.
+2. **Goal & Scope:** الهدف والجمهور، Functional Unit، System Boundaries (cradle-to-gate / cradle-to-grave والمستبعد)، الافتراضات والقيود.
+3. **LCI:** مصادر البيانات (**Primary** خاصة بالموقع vs **Secondary** من قواعد بيانات)، المدخلات، المخرجات (انبعاثات هواء/مياه/تربة، مخلفات)، Flow diagrams، **Allocation** (توزيع العبء بين أكتر من منتج).
+4. **LCIA:** اختيار فئات التأثير (GWP، eutrophication، acidification، استنفاد الموارد، السمية) + **Characterization** (تحويل لوحدة مشتركة زي CO₂e) + جداول ورسومات.
+5. **Interpretation:** Hotspot analysis + **Sensitivity checks** (تغيير المتغيرات الأساسية وأثرها) + التقييم (اكتمال، اتساق، جودة) + الخلاصة.
+6. **Critical Review & References:** مراجعة طرف ثالث — **إلزامية للمقارنات المعلنة للجمهور (comparative assertions)** + المراجع (Ecoinvent، GaBi).
+7. **Appendices:** جداول البيانات التفصيلية + Data Quality Assessment (التمثيلية، الدقة، الاكتمال).
+
+### 6) المحتويات الأساسية للـ EPD ⭐
+- **General Information:** المُصنّع، المنتج، النطاق، المعيار (ISO 14025، EN 15804).
+- **LCA Data:** GWP ("embodied carbon")، الطاقة الأولية (متجددة vs غير متجددة)، استنفاد الموارد، المخلفات (خطرة/غير خطرة).
+- **Material Content:** التركيب + الإفصاح عن المواد الخطرة.
+- **Technical Properties:** الموصلية الحرارية، الكثافة، العمر → مهمة للتصميم ونمذجة الطاقة.
+- **Life Cycle Stages Covered:** من الاستخراج لنهاية العمر.
+
+### 7) مصادر بيانات LCA
+- **EPDs** + قواعد بيانات: **ecoinvent**، **ICE Database** (أكتر قاعدة LCI شفافة)، و**Regional datasets** (مهمة لمنطقة MENA).
+- **المشاكل الأساسية:** فجوات البيانات (Data gaps) — الاختلاف الإقليمي — مستويات جودة البيانات.
+- بوابات بيانات إقليمية في السلايد: World Bank MENA، UNHCR Microdata، IOM MENA Hub، OECD، UNESCWA *(دي بيانات اقتصادية واجتماعية عامة مش معاملات انبعاث مواد — ملاحظة)*.
+
+### 8) أساليب النمذجة ⭐⭐
+| الأسلوب | الطبيعة | الدقة | ملاحظات |
+|---|---|---|---|
+| **Process-Based** | Bottom-up تفصيلي | عالية | محتاج بيانات كتير |
+| **Input–Output** | اقتصادي (بالقيمة المالية) | دقة أقل | تغطية أوسع للنظام |
+| **Hybrid** | يجمع الاتنين | — | مستخدم في الأدوات المتقدمة |
+*(نفس فكرة Bottom-up / Top-down / Hybrid في Session 03 والـ truncation error)*
+
+### 9) البرامج والأدوات ⭐
+| الأداة | نقطة القوة |
+|---|---|
+| **One Click LCA** | خاص بالمباني، سريع |
+| **SimaPro** | مستوى بحثي، تفصيلي |
+| **GaBi** | الصناعة والتصنيع |
+| **Tally** | تكامل مع BIM (Revit) |
+
+- **Hands-on:** One Click LCA → اعمل حساب → **Materials Compass** للبحث عن بيانات المواد؛ وكمان Global LCA Database، وecoinvent، وSimaPro، وbuildingtransparency.org (EC3).
+- رابط مصري في السلايد: صفحة **تشريعات الاستدامة وسوق الكربون** على موقع **الهيئة العامة للرقابة المالية (FRA)**.
+- **المراجع:** ISO، CEN، RICS، WorldGBC، Athena Sustainable Materials Institute.
+
+> 📌 **مهمة الأسبوع (من خطة المادة):** تقرير مقارنة LCA مع hotspot analysis — مفيش ملف تكليف منفصل على اللاب لحد دلوقتي.
+
+---
+
 ## 📝 Assignment 02 (Group Work) — تسليم الخميس 3/12/2026
 **مبنى متعدد الاستخدام في الدلتا:** 9 أدوار (أرضي + أول + 7 متكرر) — أرضي وأول **تجاري** — الباقي **إداري** — 2,800 م²/دور — EUI إداري **160** / تجاري **240** — Grid **0.45** — Yield **1,500** — سطح متاح **2,000 م²** — **6 م²/kWp**
 > ⚠️ نص التكليف بيقول المكاتب "Second till Seventh" (= 6 أدوار) لكن إجمالي 9 أدوار معناه **7 أدوار إداري (الثاني → الثامن)**. الحل تحت على **7 أدوار** (زي حل م. محمد إبراهيم) — **اكتب الافتراض صريح في التسليم**.
@@ -517,6 +611,13 @@ Offset %           = PV energy ÷ Demand × 100
 15. **مسألة تحجيم PV كاملة (6 مهام):** الطلب → الكربون → kWp للصفر → فحص السطح → أقصى PV والتوليد → المتبقي والتقييم.
 16. فرّق بين kWp و kWh، وكام م² لكل kWp؟ وإيه مؤشرات الجدوى (Payback، LCOE، ROI)؟
 17. تحديات وفرص الـ PV في MENA، وإيه المشكلة الحرارية للألواح ("BUT??")؟
+18. قارن Cradle-to-Grave و Cradle-to-Cradle (النموذج، نهاية العمر، الهدف، الاستخدام).
+19. اذكر معايير ISO 14040 / 14044 / 21930 و EN 15804+A2 ودور كل واحد.
+20. اشرح المراحل الأربعة لـ LCA مع مثال Functional Unit (1 م² على 50 سنة).
+21. عدّد محتويات تقرير LCA السبعة؛ ومتى تكون المراجعة النقدية (Critical Review) إلزامية؟
+22. ما المحتويات الأساسية للـ EPD؟
+23. قارن Process-based و Input–Output و Hybrid LCA.
+24. قارن أدوات One Click LCA و SimaPro و GaBi و Tally، وإيه مشاكل بيانات LCA في MENA؟
 
 ---
 
@@ -527,4 +628,6 @@ Offset %           = PV energy ÷ Demand × 100
 - **A5 / الموقع (درس أوسلو):** قياس استهلاك سولار المعدات والمولدات في الموقع (Scope 1) كبند baseline للموقع.
 - **سيناريو EUI:** زي مثال 2 — نحسب WLC لريفيل بـ EUI حالي ومحسّن ونطلع نسبة الخفض.
 - **Net-zero لريفيل (Session 07):** نطبق مسألة التحجيم على عمارة نموذجية: (عدد الأدوار × مساحة الدور × EUI سكني) → الكربون التشغيلي → kWp للصفر → فحص مساحة السطح الصالحة. **النتيجة المتوقعة زي الأمثلة: السطح مش هيكفي** → الاستراتيجية: خفض الطلب الأول (عزل الروف، شبابيك محكمة، LED، Inverter) ثم PV للأجزاء المشتركة (إنارة السلالم والطرقات والمصاعد والمضخات) كهدف جزئي معلن.
+- **LCA لريفيل (Session 08):** Functional Unit = 1 م² مسطح بناء على 50 سنة؛ حدود النظام A1–A5 + B6 كبداية (cradle-to-practical-completion + تشغيل)؛ الحصر من الـ BOQ، والمعاملات من ICE/EPDs محلية؛ والأداة **One Click LCA** (أسرع للمباني) أو **Tally** لو عندنا موديل Revit. الناتج: Hotspot analysis (المتوقع الخرسانة والحديد أولًا ثم التشطيبات) + Sensitivity على عمر 50 vs 60 سنة.
+- **التشطيبات ومبدأ Cradle-to-Cradle:** اختيار بلاط/رخام وجبس بورد ودهانات ليها EPD، وتخطيط فرز مخلفات الموقع (هالك البلاط والجبس) لإعادة الاستخدام → تحسين Module D.
 - **المعادلة الكاملة لريفيل:** Net Carbon = (تشغيلي + مجسد من حساب Assignment 01) − PV offsets.
